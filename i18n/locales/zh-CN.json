@@ -1,0 +1,100 @@
+{
+    "app": {
+        "name": "AI 对话",
+        "subtitle": "本地 Ollama"
+    },
+    "header": {
+        "historyTitle": "历史对话",
+        "historyLink": "历史记录",
+        "backToChat": "返回对话",
+        "openSidebar": "打开会话列表",
+        "switchLanguageToEn": "EN",
+        "switchLanguageToZh": "中文",
+        "switchToEnglish": "切换到 English",
+        "switchToChinese": "切换到中文",
+        "switchToDark": "切换到深色模式",
+        "switchToLight": "切换到浅色模式"
+    },
+    "sidebar": {
+        "label": "会话侧边栏",
+        "newChat": "新建对话",
+        "empty": "暂无会话",
+        "footnote": "会话仅保存在当前页面内存中，刷新后将清空。",
+        "close": "关闭会话列表"
+    },
+    "session": {
+        "newTitle": "新对话",
+        "noMessages": "暂无消息",
+        "delete": "删除会话：{title}",
+        "deleteConfirm": "确认删除“{title}”？",
+        "deleteConfirmGroup": "删除会话确认",
+        "cancel": "取消",
+        "confirmDelete": "确认删除"
+    },
+    "emptyState": {
+        "label": "空对话引导",
+        "title": "开始一段新对话",
+        "description": "输入消息或选择下面的示例。当前通过本地 Ollama 生成回复，不会上传到云端。",
+        "exampleAi": "请解释什么是人工智能",
+        "examplePlan": "帮我整理一份学习计划",
+        "examplePromise": "用简单例子说明 JavaScript 的 Promise",
+        "disabled": "正在生成回复，示例暂时不可用。",
+        "submitError": "示例提交失败，请稍后重试。"
+    },
+    "input": {
+        "placeholder": "输入消息，开始对话……",
+        "ariaLabel": "消息输入框",
+        "shortcutHint": "Enter 发送，Shift + Enter 换行",
+        "send": "发送",
+        "stop": "停止生成",
+        "notReady": "发送入口尚未就绪，请稍后重试。",
+        "sendFailed": "消息发送失败，请稍后重试。"
+    },
+    "generation": {
+        "generating": "正在生成回复…"
+    },
+    "message": {
+        "thinking": "正在思考回复…",
+        "thinkingAria": "正在思考回复",
+        "interrupted": "已停止生成",
+        "errorFallback": "生成失败，请重试。",
+        "copyText": "复制文本",
+        "copyAria": "复制助手消息文本",
+        "copied": "已复制",
+        "copyFailed": "复制失败，请手动选择文本复制",
+        "copyCode": "复制代码",
+        "copyCodeAria": "复制代码",
+        "copyCodeReset": "复制代码",
+        "codeCopied": "已复制",
+        "codeCopyFailed": "复制失败",
+        "codeCopyReset": "复制代码"
+    },
+    "messageList": {
+        "label": "消息列表",
+        "backToBottom": "回到底部"
+    },
+    "history": {
+        "title": "全部会话",
+        "description": "按最近更新时间排序，选择会话后返回对话。",
+        "empty": "暂无聊天记录",
+        "newChat": "新建对话"
+    },
+    "validation": {
+        "invalidType": "请输入有效的文本内容。",
+        "empty": "请输入内容后再发送。",
+        "tooLong": "内容不能超过 4000 个字符。"
+    },
+    "errors": {
+        "activeTask": "正在生成回复，请先停止当前任务。",
+        "sendFailed": "消息发送失败，请稍后重试。",
+        "initFailed": "生成任务初始化失败，请重试。",
+        "streamFailed": "生成回复时发生错误，请重试。",
+        "emptyContext": "消息上下文为空，无法请求本地模型。",
+        "ollamaUnavailable": "无法连接到本地 Ollama 服务，请确认已启动并运行 deepseek-coder:1.3b 模型。",
+        "ollamaTimeout": "本地 Ollama 服务响应超时，请稍后重试。",
+        "ollamaParse": "解析本地 Ollama 流式响应失败，请稍后重试。",
+        "ollamaResponse": "本地 Ollama 服务返回了错误，请稍后重试。",
+        "invalidRequestBody": "请求体格式不正确，无法读取消息上下文。",
+        "clientDisconnected": "客户端已断开连接。"
+    }
+}
