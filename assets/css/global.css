@@ -1,0 +1,485 @@
+@import "tailwindcss";
+@import "highlight.js/styles/atom-one-dark.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-app-background: #ffffff;
+    --color-app-surface: #ffffff;
+    --color-app-elevated: #ffffff;
+    --color-brand: #95ec69;
+    --color-brand-hover: #83dd55;
+    --color-brand-active: #74cd48;
+    --color-brand-disabled: #d9ddd7;
+    --color-brand-ink: #111827;
+    --color-assistant-bubble: #f5f7f5;
+    --color-line: #e5e7eb;
+    --color-ink: #1f2328;
+    --color-ink-muted: #6b7280;
+    --color-ink-subtle: #9ca3af;
+    --color-link: #0f766e;
+    --color-link-hover: #115e59;
+    --color-table-header: #eef2ee;
+    --color-inline-code-bg: rgb(31 35 40 / 7%);
+    --color-inline-code-ink: #0f3d2e;
+    --color-quote-bg: rgb(149 236 105 / 8%);
+
+    --font-sans:
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+        "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.dark {
+    color-scheme: dark;
+    --color-app-background: #111315;
+    --color-app-surface: #181a1d;
+    --color-app-elevated: #1c1f23;
+    --color-assistant-bubble: #22252a;
+    --color-line: #2a2d32;
+    --color-ink: #f3f4f6;
+    --color-ink-muted: #a1a1aa;
+    --color-ink-subtle: #71717a;
+    --color-link: #5eead4;
+    --color-link-hover: #99f6e4;
+    --color-table-header: #22252a;
+    --color-inline-code-bg: rgb(255 255 255 / 8%);
+    --color-inline-code-ink: #f3f4f6;
+    --color-quote-bg: rgb(149 236 105 / 10%);
+}
+
+@layer base {
+    :root {
+        color-scheme: light;
+        --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html {
+        min-height: 100%;
+        background-color: var(--color-app-background);
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    body {
+        min-height: 100dvh;
+        margin: 0;
+        background-color: var(--color-app-background);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    #__nuxt {
+        min-height: 100dvh;
+        background-color: var(--color-app-background);
+    }
+
+    * {
+        border-color: var(--color-line);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    figure,
+    blockquote,
+    dl,
+    dd {
+        margin: 0;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+        font: inherit;
+        color: inherit;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+    }
+
+    textarea {
+        resize: none;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand-hover);
+        outline-offset: 2px;
+    }
+
+    ::selection {
+        background-color: #c9f5ae;
+        color: var(--color-ink);
+    }
+
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background-color: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background-color: #d7dbd5;
+        border-radius: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background-color: #c2c7bf;
+    }
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: #d7dbd5 transparent;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background-color: #3f4248;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+    background-color: #50545b;
+}
+
+.dark * {
+    scrollbar-color: #3f4248 transparent;
+}
+
+/* ---------------------------------------------------------------- Markdown */
+
+.markdown-body {
+    min-width: 0;
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.markdown-body > :first-child {
+    margin-top: 0;
+}
+
+.markdown-body > :last-child {
+    margin-bottom: 0;
+}
+
+.markdown-body p {
+    margin: 0.55rem 0;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+    margin: 1rem 0 0.45rem;
+    color: var(--color-ink);
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.markdown-body h1 {
+    font-size: 1.125rem;
+}
+
+.markdown-body h2 {
+    font-size: 1rem;
+}
+
+.markdown-body h3 {
+    font-size: 0.9375rem;
+}
+
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+    font-size: 0.875rem;
+}
+
+.markdown-body strong {
+    font-weight: 600;
+}
+
+.markdown-body em {
+    font-style: italic;
+}
+
+.markdown-body a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.markdown-body a:hover {
+    color: var(--color-link-hover);
+}
+
+.markdown-body ul,
+.markdown-body ol {
+    margin: 0.55rem 0;
+    padding-left: 1.35rem;
+}
+
+.markdown-body ul {
+    list-style: disc;
+}
+
+.markdown-body ol {
+    list-style: decimal;
+}
+
+.markdown-body li {
+    margin: 0.2rem 0;
+}
+
+.markdown-body li > p {
+    margin: 0;
+}
+
+.markdown-body li > ul,
+.markdown-body li > ol {
+    margin: 0.2rem 0;
+}
+
+.markdown-body blockquote {
+    margin: 0.75rem 0;
+    padding: 0.15rem 0 0.15rem 0.8rem;
+    border-left: 3px solid var(--color-brand-active);
+    background-color: var(--color-quote-bg);
+    color: var(--color-ink-muted);
+}
+
+.markdown-body blockquote > :first-child {
+    margin-top: 0;
+}
+
+.markdown-body blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+.markdown-body hr {
+    margin: 1rem 0;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+}
+
+.markdown-body :not(pre) > code {
+    padding: 0.12em 0.38em;
+    border-radius: 6px;
+    background-color: var(--color-inline-code-bg);
+    color: var(--color-inline-code-ink);
+    font-family:
+        "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Menlo, Consolas,
+        monospace;
+    font-size: 0.88em;
+}
+
+.markdown-body table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0.75rem 0;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+}
+
+.markdown-body th,
+.markdown-body td {
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--color-line);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.markdown-body th {
+    background-color: var(--color-table-header);
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------ macOS terminal code */
+
+.terminal-code {
+    max-width: 100%;
+    min-width: 0;
+    margin: 0.75rem 0;
+    overflow: hidden;
+    border: 1px solid #353849;
+    border-radius: 1rem;
+    background-color: #1e1e2e;
+    color: #cdd6f4;
+}
+
+.terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.65rem;
+    border-bottom: 1px solid #313244;
+    background-color: #181825;
+}
+
+.terminal-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding-left: 0.1rem;
+}
+
+.terminal-dot {
+    display: inline-block;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border-radius: 50%;
+}
+
+.terminal-dot--red {
+    background-color: #ff5f56;
+}
+
+.terminal-dot--yellow {
+    background-color: #ffbd2e;
+}
+
+.terminal-dot--green {
+    background-color: #27c93f;
+}
+
+.terminal-language {
+    overflow: hidden;
+    color: #a6adc8;
+    font-family:
+        "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Menlo, Consolas,
+        monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+    text-overflow: ellipsis;
+    text-transform: lowercase;
+    white-space: nowrap;
+}
+
+.terminal-copy {
+    min-height: 2.25rem;
+    margin-left: auto;
+    padding: 0 0.6rem;
+    border: 1px solid #45475a;
+    border-radius: 1rem;
+    background-color: transparent;
+    color: #cdd6f4;
+    font-size: 0.6875rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.terminal-copy:hover {
+    border-color: #585b70;
+    background-color: #313244;
+}
+
+.terminal-copy:active {
+    background-color: #45475a;
+}
+
+.terminal-copy:focus-visible {
+    outline: 2px solid #a6e3a1;
+    outline-offset: 2px;
+}
+
+.terminal-pre {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    background-color: #1e1e2e;
+    scrollbar-color: #45475a transparent;
+    scrollbar-width: thin;
+}
+
+.terminal-pre code {
+    display: block;
+    min-width: max-content;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: #cdd6f4;
+    font-family:
+        "SFMono-Regular", "Cascadia Code", "JetBrains Mono", Menlo, Consolas,
+        monospace;
+    font-size: 0.78rem;
+    line-height: 1.65;
+    white-space: pre;
+}
+
+.terminal-pre .hljs {
+    background-color: transparent;
+    padding: 0;
+}
+
+.terminal-pre::-webkit-scrollbar {
+    height: 8px;
+}
+
+.terminal-pre::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background-color: #45475a;
+}
+
+.markdown-streaming > :last-child::after {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    background-color: var(--color-ink-muted);
+    vertical-align: -0.15em;
+    animation: markdown-caret 1s steps(1, end) infinite;
+}
+
+@keyframes markdown-caret {
+    0%,
+    50% {
+        opacity: 1;
+    }
+
+    50.01%,
+    100% {
+        opacity: 0;
+    }
+}
