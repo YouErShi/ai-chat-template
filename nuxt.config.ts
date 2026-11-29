@@ -30,6 +30,9 @@ export default defineNuxtConfig({
             redirectOn: "root",
             fallbackLocale: "zh-CN",
         },
+        bundle: {
+            optimizeTranslationDirective: false,
+        },
     },
     typescript: {
         strict: true,
