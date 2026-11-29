@@ -66,6 +66,21 @@ const SANITIZE_CONFIG = {
     ALLOWED_URI_REGEXP: /^(?:https?:|mailto:)/iu,
 };
 
+DOMPurify.addHook("afterSanitizeAttributes", (node) => {
+    if (node.tagName === "BUTTON") {
+        if (!node.classList.contains("terminal-copy")) {
+            node.parentNode?.removeChild(node);
+            return;
+        }
+
+        node.setAttribute("type", "button");
+    }
+
+    if (node.tagName === "A" && node.getAttribute("target") === "_blank") {
+        node.setAttribute("rel", "noopener noreferrer");
+    }
+});
+
 const markdown = new MarkdownIt({
     breaks: true,
     html: false,

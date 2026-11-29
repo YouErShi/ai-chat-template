@@ -1,4 +1,4 @@
-import { computed, watch } from "vue";
+import { computed, getCurrentScope, onScopeDispose, watch } from "vue";
 
 export type ThemeMode = "light" | "dark";
 
@@ -21,9 +21,13 @@ export function useTheme() {
         themeCookie.value === "dark" ? "dark" : "light",
     );
 
-    watch(theme, (value) => {
+    const stopThemeWatch = watch(theme, (value) => {
         themeCookie.value = value;
     });
+
+    if (getCurrentScope() !== undefined) {
+        onScopeDispose(stopThemeWatch);
+    }
 
     const isDark = computed(() => theme.value === "dark");
 

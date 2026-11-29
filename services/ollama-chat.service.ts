@@ -149,10 +149,14 @@ export async function* streamOllamaChat(
             }
         }
     } finally {
-        if (!completed) {
-            await reader.cancel().catch(() => undefined);
+        try {
+            if (!completed) {
+                await reader.cancel();
+            }
+        } catch {
+            // 流已中止或处于异常状态时忽略 cancel 错误，确保释放锁。
+        } finally {
+            reader.releaseLock();
         }
-
-        reader.releaseLock();
     }
 }
