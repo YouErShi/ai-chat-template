@@ -1,6 +1,10 @@
 # AI Chat Template (Nuxt 3 + Ollama)
 
-A minimalist, WeChat/Baidu-inspired AI chat web application template built with **Nuxt 3**, **Vue 3**, **Tailwind CSS v4**, **Pinia**, and **Zod**. It connects seamlessly to local **Ollama** models via Nitro server streaming, featuring macOS Terminal-style code blocks, smooth Motion animations, Light/Dark themes, and bilingual support (简体中文 / English).
+A minimalist, modern AI chat web application template built with **Nuxt 3**, **Vue 3**, **Tailwind CSS v4**, **Pinia**, and **Zod**. It connects seamlessly to local **Ollama** models via Nitro server streaming, featuring macOS Terminal-style code blocks, smooth Motion animations, Light/Dark themes, and bilingual support (简体中文 / English).
+
+| Light Mode | Dark Mode |
+| :---: | :---: |
+| ![Light Mode Chat Reply](./docs/screenshots/chat-reply-light.png) | ![Dark Mode Chat Reply](./docs/screenshots/chat-reply-dark.png) |
 
 ---
 
@@ -9,12 +13,12 @@ A minimalist, WeChat/Baidu-inspired AI chat web application template built with 
 
 <br>
 
-基于 **Nuxt 3**、**Vue 3**、**Tailwind CSS v4**、**Pinia** 与 **Zod** 构建的极简本地 AI 对话 Web 模板，复现微信 / 百度式克制干净的交互界面。通过 Nitro 服务端流式代理连接本地 **Ollama** 模型，内置 macOS 终端风格代码块、Motion 交互动效、深浅色主题及中英双语切换。
+基于 **Nuxt 3**、**Vue 3**、**Tailwind CSS v4**、**Pinia** 与 **Zod** 构建的极简现代本地 AI 对话 Web 模板，采用双栏对话布局与克制干净的交互界面。通过 Nitro 服务端流式代理连接本地 **Ollama** 模型，内置 macOS 终端风格代码块、Motion 交互动效、深浅色主题及中英双语切换。
 
 ### 核心特性
 
 - **本地大模型真实流式对话**：通过 Nuxt 3 Nitro 服务端接口（`/api/chat`）代理请求至本地 Ollama（默认 `deepseek-coder:1.3b`），彻底规避跨域（CORS）限制，支持逐字流式输出与随时中断生成（`AbortController`）。
-- **微信 / 百度式极简交互**：克制、高对比度的纯粹界面设计，全站独立控件统一采用 `rounded-2xl` 圆角与 `1px` 细边框分区，移动端适配抽屉式侧边栏。
+- **极简现代双栏交互**：克制、高对比度的纯粹界面设计，全站独立控件统一采用 `rounded-2xl` 圆角与 `1px` 细边框分区，移动端适配抽屉式侧边栏。
 - **Markdown 与 macOS 终端风格代码块**：内置 `markdown-it` + `highlight.js` + `isomorphic-dompurify` 安全富文本渲染，自动将代码块包装为带有红黄绿三色圆点、语言标识及独立“复制代码”按钮的 macOS Terminal 窗口。
 - **精致微动效与思考加载器**：基于 `motion-v` 实现侧边栏抽屉滑入滑出、消息气泡登场过渡；在等待本地模型响应首个 Token（TTFT）期间展示三层渐变呼吸加载指示器。
 - **中英双语与深浅色主题切换**：集成 `@nuxtjs/i18n` v9（`no_prefix` 无前缀路由策略）与 Tailwind CSS v4 `@custom-variant dark`，支持一键切换 `简体中文 / English` 及 `Light / Dark` 模式（仅 UI 偏好存入 Cookie）。
@@ -145,12 +149,12 @@ ai-chat-template/
 
 <br>
 
-A minimalist, WeChat/Baidu-inspired local AI chat web template built with **Nuxt 3**, **Vue 3**, **Tailwind CSS v4**, **Pinia**, and **Zod**. It connects to local **Ollama** models via a Nitro server streaming proxy, featuring macOS Terminal-style code blocks, smooth Motion animations, Light/Dark themes, and bilingual support (简体中文 / English).
+A minimalist, modern local AI chat web template built with **Nuxt 3**, **Vue 3**, **Tailwind CSS v4**, **Pinia**, and **Zod**. It connects to local **Ollama** models via a Nitro server streaming proxy, featuring macOS Terminal-style code blocks, smooth Motion animations, Light/Dark themes, and bilingual support (简体中文 / English).
 
 ### Key Features
 
 - **Real-Time Local LLM Streaming**: Proxies browser requests to a local Ollama instance (defaulting to `deepseek-coder:1.3b`) via a Nuxt 3 Nitro server route (`/api/chat`), avoiding CORS issues while supporting token-by-token streaming and instant cancellation (`AbortController`).
-- **Minimalist WeChat / Baidu UI**: Clean, high-contrast layout featuring unified `rounded-2xl` controls, crisp `1px` structural borders, and a responsive mobile drawer sidebar.
+- **Minimalist Dual-Pane UI**: Clean, high-contrast layout featuring unified `rounded-2xl` controls, crisp `1px` structural borders, and a responsive mobile drawer sidebar.
 - **Markdown & macOS Terminal Code Blocks**: Renders assistant responses safely using `markdown-it`, `highlight.js`, and `isomorphic-dompurify`. Fenced code blocks are styled as macOS Terminal windows complete with traffic-light dots, language labels, and one-click code copying.
 - **Fluid Motion & 3-Tier Thinking Loader**: Powered by `motion-v` for smooth sidebar drawer transitions and message bubble entrance animations, paired with a 3-tier gradient breathing loader while waiting for the first token (TTFT).
 - **Bilingual (EN / 简体中文) & Dark / Light Themes**: Built-in `@nuxtjs/i18n` v9 (`no_prefix` routing strategy) and Tailwind CSS v4 `@custom-variant dark` allow instant switching between English/Chinese and Light/Dark modes (UI preferences persisted via Cookie).
@@ -281,12 +285,12 @@ This project is licensed under the [**MIT License**](https://opensource.org/lice
 
 <br>
 
-เทมเพลตเว็บแอปพลิเคชันแชท AI แบบมินิมอลในสไตล์ WeChat / Baidu พัฒนาด้วย **Nuxt 3**, **Vue 3**, **Tailwind CSS v4**, **Pinia** และ **Zod** เชื่อมต่อกับโมเดล **Ollama** ในเครื่องผ่าน Nitro Server Streaming รองรับการแสดงผลกล่องโค้ดทรง macOS Terminal แอนิเมชันจาก Motion โหมดสว่าง-มืด และระบบสองภาษา (简体中文 / English)
+เทมเพลตเว็บแอปพลิเคชันแชท AI แบบมินิมอลสมัยใหม่ พัฒนาด้วย **Nuxt 3**, **Vue 3**, **Tailwind CSS v4**, **Pinia** และ **Zod** เชื่อมต่อกับโมเดล **Ollama** ในเครื่องผ่าน Nitro Server Streaming รองรับการแสดงผลกล่องโค้ดทรง macOS Terminal แอนิเมชันจาก Motion โหมดสว่าง-มืด และระบบสองภาษา (简体中文 / English)
 
 ### คุณสมบัติหลัก
 
 - **สตรีมข้อความจาก Local LLM แบบเรียลไทม์**: ส่งคำขอจากหน้าเว็บผ่าน Nitro Server Route (`/api/chat`) ไปยัง Ollama ในเครื่อง (ค่าเริ่มต้น `deepseek-coder:1.3b`) เพื่อหลีกเลี่ยงปัญหา CORS รองรับการแสดงผลทีละตัวอักษรและการกดหยุดสร้างคำตอบได้ทันที (`AbortController`)
-- **ดีไซน์มินิมอลสไตล์ WeChat / Baidu**: อินเทอร์เฟซสะอาดตา คอนทราสต์ชัดเจน ควบคุมขอบโค้งมนของปุ่มและการ์ดทั้งหมดด้วย `rounded-2xl` แบ่งสัดส่วนด้วยเส้นขอบ `1px` และรองรับแถบเมนูเลื่อนด้านข้างบนมือถือ
+- **ดีไซน์มินิมอลแบบสองคอลัมน์**: อินเทอร์เฟซสะอาดตา คอนทราสต์ชัดเจน ควบคุมขอบโค้งมนของปุ่มและการ์ดทั้งหมดด้วย `rounded-2xl` แบ่งสัดส่วนด้วยเส้นขอบ `1px` และรองรับแถบเมนูเลื่อนด้านข้างบนมือถือ
 - **รองรับ Markdown และกล่องโค้ดทรง macOS Terminal**: แปลงข้อความตอบกลับของ AI อย่างปลอดภัยด้วย `markdown-it` + `highlight.js` + `isomorphic-dompurify` โดยจัดรูปแบบบล็อกโค้ดให้เป็นหน้าต่าง macOS Terminal พร้อมปุ่มจุดสามสี ป้ายชื่อภาษา และปุ่มคัดลอกโค้ดแยกแต่ละกล่อง
 - **แอนิเมชันลื่นไหลและตัวโหลด 3 ระดับ**: ใช้ `motion-v` สร้างแอนิเมชันเปิด-ปิดแถบด้านข้างและการปรากฏของกล่องข้อความ พร้อมแถบโหลดไล่ระดับสี 3 ชั้นระหว่างรอ Token แรกจากโมเดล (TTFT)
 - **สลับภาษา (จีน / อังกฤษ) และธีม (สว่าง / มืด)**: ผสานการทำงานของ `@nuxtjs/i18n` v9 (โหมด `no_prefix` ไม่กระทบเส้นทาง URL) และ Tailwind CSS v4 `@custom-variant dark` สลับภาษาและธีมได้ทันที (บันทึกเฉพาะค่าตั้งค่า UI ลงใน Cookie)
@@ -409,3 +413,9 @@ ai-chat-template/
 โปรเจกต์นี้เผยแพร่ภายใต้สัญญาอนุญาต [**MIT License**](https://opensource.org/licenses/MIT) คุณสามารถนำซอร์สโค้ดนี้ไปใช้งาน คัดลอก ดัดแปลง ผสานรวม เผยแพร่ แจกจ่าย หรือจำหน่ายได้**ทั้งในเชิงพาณิชย์และเพื่อการศึกษาเรียนรู้** โดยไม่เสียค่าใช้จ่าย เพียงคงข้อความประกาศลิขสิทธิ์และข้อความอนุญาตต้นฉบับไว้ในสำเนาซอร์สโค้ด
 
 </details>
+
+---
+
+## 许可证（License）
+
+本项目基于 [MIT License](./LICENSE) 开源，允许个人或企业自由用于商业应用、修改、分发与学习测试；软件按“原样”提供，作者不承担使用风险责任。
